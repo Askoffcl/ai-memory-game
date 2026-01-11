@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 AI Memory Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<header class="top-bar">
+  <span id="playerDisplay">PLAYER: ---</span>
+  <span>⏱ <strong id="timer">60</strong>s</span>
+  <span>⭐ Score: <strong id="score">0</strong></span>
+  <button onclick="exitGame()" class="exit-btn">EXIT</button>
+  <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+</header>
+
+<h1>🧠 AI MEMORY GAME</h1>
+
+<div class="stats">
+  Level: <strong id="level">1</strong> |
+  Moves: <strong id="moves">0</strong>
+</div>
+
+<div id="gameBoard" class="game-board"></div>
+
+<!-- NAME MODAL -->
+<div id="nameModal" class="modal">
+  <div class="modal-box">
+    <h2>ENTER PLAYER NAME</h2>
+    <input id="playerNameInput" placeholder="Your name">
+    <button onclick="startFromName()">START</button>
+  </div>
+</div>
+
+<!-- LEVEL COMPLETE -->
+<div id="winOverlay" class="modal hidden">
+  <div class="win-box">
+    <h2>🏆 LEVEL COMPLETE</h2>
+    <p id="levelScoreText"></p>
+    <button onclick="nextLevel()">NEXT LEVEL</button>
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div id="gameOver" class="modal hidden">
+  <div class="win-box">
+    <h2>GAME OVER</h2>
+    <p id="finalScoreText"></p>
+    <button onclick="location.reload()">PLAY AGAIN</button>
+  </div>
+</div>
+
+<audio id="winSound" src="sounds/level-up.mp3"></audio>
+<audio id="gameOverSound" src="sounds/gameover.mp3"></audio>
+
+<script src="game.js"></script>
+</body>
+</html>
